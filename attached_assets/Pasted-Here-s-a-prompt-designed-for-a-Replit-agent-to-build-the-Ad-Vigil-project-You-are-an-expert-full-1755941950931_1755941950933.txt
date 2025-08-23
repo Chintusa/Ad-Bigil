@@ -1,0 +1,66 @@
+Here's a prompt designed for a Replit agent to build the "Ad-Vigil" project.
+
+You are an expert full-stack developer tasked with building a web application called "Ad-Vigil". Your goal is to create a complete prototype for a system that allows citizens to report unauthorized billboards and for city officials to manage these reports.
+
+Use the following technology stack:
+
+Backend: Python with the Django framework and Django REST Framework.
+
+Database: PostgreSQL.
+
+Frontend: JavaScript with the React framework (using Vite for setup).
+
+Follow these development steps precisely:
+
+1. Backend Setup (Django)
+Initialize a new Django project named ad_vigil_backend.
+
+Create a Django app named api.
+
+Define a model in api/models.py for Report with the following fields:
+
+id: Auto-incrementing primary key.
+
+latitude: FloatField.
+
+longitude: FloatField.
+
+description: TextField.
+
+status: CharField with a default value of 'Pending'.
+
+created_at: DateTimeField with auto_now_add=True.
+
+updated_at: DateTimeField with auto_now=True.
+
+Create and run database migrations.
+
+Use Django REST Framework to create a ModelViewSet for the Report model.
+
+Expose a single API endpoint at /api/reports/ that supports full CRUD operations (GET list, POST create, GET detail, PUT update, DELETE).
+
+Ensure Cross-Origin Resource Sharing (CORS) is configured to allow requests from the frontend.
+
+2. Frontend Setup (React)
+In a separate directory, create a new React project named ad_vigil_frontend using Vite.
+
+Install axios for making API requests.
+
+3. Frontend Implementation
+Create a simple, single-page interface.
+
+Display Reports:
+
+On page load, make a GET request to the /api/reports/ endpoint.
+
+Display the list of reports in a simple table, showing the description, coordinates, and status for each.
+
+Create a New Report:
+
+Create a form with fields for description, latitude, and longitude.
+
+When the form is submitted, make a POST request to /api/reports/ with the form data.
+
+After a successful submission, refresh the list of reports to show the new entry.
+
+Execute this plan to build a fully functional prototype.
